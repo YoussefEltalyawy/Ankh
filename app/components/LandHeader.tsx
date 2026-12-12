@@ -28,7 +28,7 @@ export default function LandHeader({ isAuthenticated }: { isAuthenticated: boole
     <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
       <nav
         className={`pointer-events-auto flex w-full max-w-[720px] items-center justify-between gap-2 rounded-full border py-1.5 pl-4 pr-1.5 backdrop-blur-xl transition-all duration-500 ${
-          scrolled ? "border-black/[0.06] bg-white/85 shadow-[0_8px_30px_-12px_rgba(60,40,10,0.25)]" : "border-white/60 bg-white/55"
+          scrolled ? "border-black/[0.06] bg-white/85 shadow-[0_8px_30px_-12px_rgba(60,40,10,0.25)]" : "border-black/[0.06] bg-white/70"
         }`}
       >
         <Link href="/" className="flex items-center gap-2 text-[#16130f]">

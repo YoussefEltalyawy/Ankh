@@ -6,7 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { Timer, MapPin } from "lucide-react";
 import CtaButton from "./CtaButton";
 import BrowserFrame from "./BrowserFrame";
-import { Cloud, Horizon, Sun } from "./LineArt";
+import { Horizon } from "./LineArt";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -14,25 +14,20 @@ export default function Hero({ isAuthenticated }: { isAuthenticated: boolean }) 
   const frameRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "end start"] });
   const frameY = useTransform(scrollYProgress, [0, 0.5], [60, 0]);
-  const cloudsY = useTransform(scrollYProgress, [0, 1], [0, -120]);
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#9fcdf0_0%,#c6e2f6_30%,#f3e4d2_68%,#fffdf9_100%)] pt-32 sm:pt-40">
-      <motion.div style={{ y: cloudsY }} className="pointer-events-none absolute inset-0">
-        <Sun className="absolute left-1/2 top-[300px] h-[520px] w-[520px] -translate-x-1/2 sm:top-[260px] sm:h-[760px] sm:w-[760px]" />
-        <motion.div animate={{ x: [0, 24, 0] }} transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }} className="absolute left-[4%] top-[18%] w-28 sm:w-44">
-          <Cloud />
-        </motion.div>
-        <motion.div animate={{ x: [0, -30, 0] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }} className="absolute right-[6%] top-[12%] w-24 sm:w-36">
-          <Cloud />
-        </motion.div>
-        <motion.div animate={{ x: [0, 18, 0] }} transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }} className="absolute right-[18%] top-[42%] hidden w-28 md:block">
-          <Cloud />
-        </motion.div>
-        <motion.div animate={{ x: [0, -16, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute left-[14%] top-[48%] hidden w-20 md:block">
-          <Cloud />
-        </motion.div>
-      </motion.div>
+    <section className="relative overflow-hidden bg-[#fffdf9] pt-32 sm:pt-40">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black_35%,transparent_80%)]"
+        style={{
+          backgroundImage:
+            "linear-gradient(rgba(22,19,15,0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(22,19,15,0.055) 1px, transparent 1px)",
+          backgroundSize: "56px 56px",
+          backgroundPosition: "center top",
+        }}
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-b from-transparent to-[#f6efe3]" />
 
       <div className="relative mx-auto max-w-4xl px-5 text-center">
         <motion.a
@@ -40,7 +35,7 @@ export default function Hero({ isAuthenticated }: { isAuthenticated: boolean }) 
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease }}
-          className="inline-flex items-center gap-2 rounded-full bg-white/70 py-1 pl-1 pr-3 text-[12px] font-medium text-[#4a4338] shadow-sm ring-1 ring-white backdrop-blur"
+          className="inline-flex items-center gap-2 rounded-full bg-white/70 py-1 pl-1 pr-3 text-[12px] font-medium text-[#4a4338] shadow-sm ring-1 ring-black/[0.06] backdrop-blur"
         >
           <span className="rounded-full bg-[#C0A062] px-2 py-0.5 text-[11px] font-semibold text-white">New</span>
           Pomodoro sessions and focus stats
