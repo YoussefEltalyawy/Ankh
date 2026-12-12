@@ -14,12 +14,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useTheme } from "next-themes";
 
 function StopwatchClient({ tasks }: { tasks: Task[] }) {
   const [timerMode, setTimerMode] = useState<"stopwatch" | "pomodoro">("pomodoro");
   const [selectedTask, setSelectedTask] = useState("What task are you working on?");
-  const { theme } = useTheme();
 
   const {
     time: stopwatchTime,
@@ -71,7 +69,6 @@ function StopwatchClient({ tasks }: { tasks: Task[] }) {
   return (
     <section
       className="bg-cover w-full h-screen bg-transition flex flex-col"
-      data-theme={theme}
     >
       {/* Gold progress bar at the very top */}
       {timerMode === "pomodoro" && (
@@ -158,7 +155,7 @@ function StopwatchClient({ tasks }: { tasks: Task[] }) {
             </DropdownMenu>
 
             {/* Large time display */}
-            <h1 className="font-brico text-[9rem] md:text-[12rem] text-white text-center font-bold leading-none tracking-tight">
+            <h1 className="font-display text-[9rem] md:text-[12rem] text-white text-center font-bold leading-none tracking-tight">
               {time}
             </h1>
           </div>
@@ -194,7 +191,7 @@ function StopwatchClient({ tasks }: { tasks: Task[] }) {
             </DropdownMenu>
 
             {/* Large time display */}
-            <h1 className="font-brico text-[9rem] md:text-[12rem] text-white text-center font-bold leading-none tracking-tight">
+            <h1 className="font-display text-[9rem] md:text-[12rem] text-white text-center font-bold leading-none tracking-tight">
               {pomodoroTime}
             </h1>
 

@@ -18,7 +18,6 @@ import addNewNote from "../actions/addNewNote";
 import deleteTask from "../actions/deleteTask";
 import deleteNote from "../actions/deleteNote";
 import reorderTasks from "../actions/reorderTasks";
-import { useTheme } from "next-themes";
 
 // Keyboard shortcuts
 import { useDashboardShortcuts } from "../hooks/useKeyboardShortcuts";
@@ -35,7 +34,6 @@ function DashboardClient({
   initialTasks,
   initialNotes,
 }: DashboardClientProps) {
-  const { theme } = useTheme();
 
   // State management
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
@@ -185,7 +183,6 @@ function DashboardClient({
 
       <div
         className="flex flex-col w-full h-full bg-cover bg-transition overflow-hidden"
-        data-theme={theme}
       >
         {/* Header - Fixed at top */}
         <Header />
