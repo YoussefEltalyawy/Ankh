@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { signIn } from "next-auth/react";
 import { ArrowRight } from "lucide-react";
 
 interface CtaButtonProps {
@@ -34,17 +33,9 @@ export default function CtaButton({ isAuthenticated, label, variant = "gold", si
     </>
   );
 
-  if (isAuthenticated) {
-    return (
-      <Link href="/dashboard" className={classes}>
-        {content}
-      </Link>
-    );
-  }
-
   return (
-    <button type="button" className={classes} onClick={() => signIn("google", { callbackUrl: "/dashboard" })}>
+    <Link href={isAuthenticated ? "/dashboard" : "/auth/signin"} className={classes}>
       {content}
-    </button>
+    </Link>
   );
 }
