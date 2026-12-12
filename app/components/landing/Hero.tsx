@@ -1,178 +1,147 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { Timer, MapPin } from "lucide-react";
 import CtaButton from "./CtaButton";
-import { Eyebrow } from "./Glass";
-import type { LandingTheme } from "./data";
-import { LANDING_THEMES } from "./data";
-
-interface HeroProps {
-  isAuthenticated: boolean;
-  theme: LandingTheme;
-  onSelectTheme: (index: number) => void;
-  onPreviewTheme: (index: number) => void;
-}
+import BrowserFrame from "./BrowserFrame";
+import { Cloud, Horizon, Sun } from "./LineArt";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export default function Hero({ isAuthenticated, theme, onSelectTheme, onPreviewTheme }: HeroProps) {
-  const sectionRef = useRef<HTMLElement>(null);
+export default function Hero({ isAuthenticated }: { isAuthenticated: boolean }) {
   const frameRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(sectionRef, { amount: 0.4 });
-  const reduceMotion = useReducedMotion();
-  const [autoplay, setAutoplay] = useState(true);
-
-  useEffect(() => {
-    if (!autoplay || !inView || reduceMotion) return;
-    const id = window.setInterval(() => {
-      const current = LANDING_THEMES.findIndex((t) => t.id === theme.id);
-      onPreviewTheme((current + 1) % LANDING_THEMES.length);
-    }, 5000);
-    return () => window.clearInterval(id);
-  }, [autoplay, inView, reduceMotion, theme.id, onPreviewTheme]);
-
-  const pick = (index: number) => {
-    setAutoplay(false);
-    onSelectTheme(index);
-  };
-  const { scrollYProgress } = useScroll({
-    target: frameRef,
-    offset: ["start end", "start 0.25"],
-  });
-  const rotateX = useTransform(scrollYProgress, [0, 1], [22, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [0.88, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [40, 0]);
+  const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "end start"] });
+  const frameY = useTransform(scrollYProgress, [0, 0.5], [60, 0]);
+  const cloudsY = useTransform(scrollYProgress, [0, 1], [0, -120]);
 
   return (
-    <section ref={sectionRef} className="relative px-4 pt-36 sm:pt-44">
-      <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease }}>
-          <Eyebrow>Free and open source · 6 Egyptian themes</Eyebrow>
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#9fcdf0_0%,#c6e2f6_30%,#f3e4d2_68%,#fffdf9_100%)] pt-32 sm:pt-40">
+      <motion.div style={{ y: cloudsY }} className="pointer-events-none absolute inset-0">
+        <Sun className="absolute left-1/2 top-[300px] h-[520px] w-[520px] -translate-x-1/2 sm:top-[260px] sm:h-[760px] sm:w-[760px]" />
+        <motion.div animate={{ x: [0, 24, 0] }} transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }} className="absolute left-[4%] top-[18%] w-28 sm:w-44">
+          <Cloud />
         </motion.div>
+        <motion.div animate={{ x: [0, -30, 0] }} transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }} className="absolute right-[6%] top-[12%] w-24 sm:w-36">
+          <Cloud />
+        </motion.div>
+        <motion.div animate={{ x: [0, 18, 0] }} transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }} className="absolute right-[18%] top-[42%] hidden w-28 md:block">
+          <Cloud />
+        </motion.div>
+        <motion.div animate={{ x: [0, -16, 0] }} transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }} className="absolute left-[14%] top-[48%] hidden w-20 md:block">
+          <Cloud />
+        </motion.div>
+      </motion.div>
+
+      <div className="relative mx-auto max-w-4xl px-5 text-center">
+        <motion.a
+          href="#inside"
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease }}
+          className="inline-flex items-center gap-2 rounded-full bg-white/70 py-1 pl-1 pr-3 text-[12px] font-medium text-[#4a4338] shadow-sm ring-1 ring-white backdrop-blur"
+        >
+          <span className="rounded-full bg-[#C0A062] px-2 py-0.5 text-[11px] font-semibold text-white">New</span>
+          Pomodoro sessions and focus stats
+        </motion.a>
 
         <motion.h1
           initial={{ opacity: 0, y: 24, filter: "blur(10px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.9, delay: 0.1, ease }}
-          className="mt-7 font-display text-[44px] font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl md:text-[80px]"
+          transition={{ duration: 0.9, delay: 0.08, ease }}
+          className="mt-6 font-display text-[46px] font-semibold leading-[0.98] tracking-[-0.045em] text-[#16130f] sm:text-[80px]"
         >
-          Deep work,
+          Do deep work,
           <br />
-          <span className="text-white/55">somewhere beautiful.</span>
+          somewhere beautiful.
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.25, ease }}
-          className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
+          transition={{ duration: 0.8, delay: 0.18, ease }}
+          className="mx-auto mt-6 max-w-xl text-[16px] leading-relaxed text-[#4a4338] sm:text-[17px]"
         >
-          Ankh puts your tasks, notes, a Pomodoro timer and your Spotify playlists on one glass
-          dashboard, set against hand-painted Egyptian landscapes.
+          Ankh is one calm tab for your tasks, notes, focus timer and music, set in hand-painted Egyptian places.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.35, ease }}
-          className="mt-9 flex flex-col items-center gap-3 sm:flex-row"
+          transition={{ duration: 0.8, delay: 0.26, ease }}
+          className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
         >
           <CtaButton isAuthenticated={isAuthenticated} />
           <a
-            href="#features"
-            className="inline-flex items-center rounded-xl border border-white/15 bg-white/[0.06] px-6 py-3.5 text-[15px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white/[0.12]"
+            href="#inside"
+            className="inline-flex h-12 items-center rounded-full bg-white/80 px-6 text-[15px] font-semibold text-[#16130f] shadow-sm ring-1 ring-black/[0.06] backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:bg-white"
           >
             See what&apos;s inside
           </a>
         </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.5, ease }}
-          className="mt-12 flex flex-col items-center gap-3"
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="mt-4 text-[12px] text-[#6b6459]"
         >
-          <div
-            role="radiogroup"
-            aria-label="Preview a theme"
-            className="flex items-center gap-1.5 rounded-2xl border border-white/10 bg-white/[0.06] p-1.5 backdrop-blur-xl"
+          Free forever. Open source. Works in any browser.
+        </motion.p>
+      </div>
+
+      <div ref={frameRef} className="relative mx-auto mt-14 max-w-[1180px] px-4 sm:mt-20 sm:px-8">
+        <Horizon className="pointer-events-none absolute inset-x-0 bottom-[38%] w-full" />
+        <motion.div
+          style={{ y: frameY }}
+          initial={{ opacity: 0, y: 80 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.1, delay: 0.3, ease }}
+          className="relative"
+        >
+          <BrowserFrame>
+            <Image
+              src="/landing/dash-northCoastShore.webp"
+              alt="The Ankh dashboard with Tasks, Notes and Stopwatch cards over the North Coast's Shore theme"
+              width={1920}
+              height={1200}
+              priority
+              sizes="(min-width: 1180px) 1120px, 94vw"
+              className="h-auto w-full"
+            />
+          </BrowserFrame>
+
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 1, ease }}
+            className="absolute -left-2 top-[22%] hidden items-center gap-3 rounded-2xl bg-white/90 p-3 pr-5 shadow-[0_20px_50px_-20px_rgba(60,40,10,0.45)] ring-1 ring-black/[0.05] backdrop-blur md:flex lg:-left-10"
           >
-            {LANDING_THEMES.map((t, i) => {
-              const active = t.id === theme.id;
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  aria-label={t.name}
-                  onClick={() => pick(i)}
-                  className={`relative h-9 w-9 overflow-hidden rounded-xl transition-all duration-300 sm:h-10 sm:w-14 ${
-                    active ? "ring-2 ring-[var(--accent)] ring-offset-2 ring-offset-black/60" : "opacity-60 hover:opacity-100"
-                  }`}
-                >
-                  <Image src={t.wallpaper} alt="" fill sizes="56px" className="object-cover" />
-                </button>
-              );
-            })}
-          </div>
-          <AnimatePresence mode="wait">
-            <motion.p
-              key={theme.id}
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.3 }}
-              className="text-xs text-white/55"
-            >
-              Previewing <span className="text-[var(--accent)]">{theme.name}</span>
-            </motion.p>
-          </AnimatePresence>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fbf3e3] text-[#A8843F]">
+              <Timer className="h-4 w-4" />
+            </span>
+            <span className="text-left">
+              <span className="block text-[11px] font-medium text-[#8a8173]">Focus block</span>
+              <span className="block text-sm font-semibold text-[#16130f]">25:00, linked to a task</span>
+            </span>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 1.15, ease }}
+            className="absolute -right-2 top-[58%] hidden items-center gap-3 rounded-2xl bg-white/90 p-3 pr-5 shadow-[0_20px_50px_-20px_rgba(60,40,10,0.45)] ring-1 ring-black/[0.05] backdrop-blur md:flex lg:-right-10"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#e6f4f3] text-[#19a89e]">
+              <MapPin className="h-4 w-4" />
+            </span>
+            <span className="text-left">
+              <span className="block text-[11px] font-medium text-[#8a8173]">Working from</span>
+              <span className="block text-sm font-semibold text-[#16130f]">North Coast&apos;s Shore</span>
+            </span>
+          </motion.div>
         </motion.div>
       </div>
-
-      <div ref={frameRef} className="relative mx-auto mt-14 max-w-[340px] [perspective:1600px] sm:max-w-6xl">
-        <div
-          aria-hidden
-          className="absolute -inset-x-10 -top-10 bottom-0 rounded-[60px] opacity-50 blur-[90px] transition-colors duration-1000"
-          style={{ background: `radial-gradient(60% 50% at 50% 30%, ${theme.accent}55, transparent 70%)` }}
-        />
-        <motion.div
-          style={{ rotateX, scale, y, transformOrigin: "50% 0%" }}
-          className="relative rounded-[22px] border border-white/15 bg-white/[0.06] p-1.5 shadow-[0_40px_120px_-30px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:rounded-[30px] sm:p-2.5"
-        >
-          <div className="relative aspect-[390/844] overflow-hidden rounded-[16px] sm:aspect-[16/10] sm:rounded-[22px]">
-            <AnimatePresence initial={false}>
-              <motion.div
-                key={theme.id}
-                initial={{ opacity: 0, scale: 1.03 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.9, ease }}
-                className="absolute inset-0"
-              >
-                <Image
-                  src={theme.dashboard}
-                  alt={`The Ankh dashboard in the ${theme.name} theme, with Tasks, Notes and Stopwatch cards and the dock`}
-                  fill
-                  priority={theme.id === LANDING_THEMES[0].id}
-                  sizes="(max-width: 640px) 1px, (max-width: 1200px) 100vw, 1152px"
-                  className="hidden object-cover sm:block"
-                />
-                <Image
-                  src={theme.mobileDashboard}
-                  alt={`The Ankh dashboard on a phone in the ${theme.name} theme`}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 1px"
-                  className="object-cover sm:hidden"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </motion.div>
-      </div>
+      <div className="h-16 sm:h-24" />
     </section>
   );
 }
