@@ -1,186 +1,64 @@
-'use client'
-import Link from "next/link";
-import { signIn, signOut, useSession } from "next-auth/react";
-import { Menu, X, User, LogOut } from "lucide-react";
-import { useState } from "react";
+"use client";
 
-const Header = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { data: session, status } = useSession();
-  const isLoading = status === "loading";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Github } from "lucide-react";
+import CtaButton from "./landing/CtaButton";
+import { AnkhMark } from "./landing/LineArt";
+import { GITHUB_URL } from "./landing/data";
+
+const NAV_LINKS = [
+  { href: "#inside", label: "Features" },
+  { href: "#places", label: "Themes" },
+  { href: "#how", label: "How it works" },
+  { href: "#faq", label: "FAQ" },
+];
+
+export default function LandHeader({ isAuthenticated }: { isAuthenticated: boolean }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <div className="relative z-50">
-      <header className="bg-transparent py-6 md:py-8">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <div>
-              <Link href="/">
-                <h2 className="text-2xl md:text-[28px] font-manrope font-bold bg-linear-to-r from-[#C0A062] to-[#DAA520] text-transparent bg-clip-text">Ankh</h2>
-              </Link>
-            </div>
-
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              <nav>
-                <ul className="font-manrope flex items-center space-x-8">
-                  <li>
-                    <Link href="#features" className="text-black/80 hover:text-[#B8860B] transition-colors">
-                      Features
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#testimonials" className="text-black/80 hover:text-[#B8860B] transition-colors">
-                      Testimonials
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="https://github.com/YoussefEltalyawy/Ankh" className="text-black/80 hover:text-[#B8860B] transition-colors">
-                      GitHub
-                    </Link>
-                  </li>
-                </ul>
-              </nav>
-
-              {/* Auth Buttons */}
-              <div className="flex items-center space-x-4">
-                {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
-                ) : session ? (
-                  <div className="flex items-center space-x-3">
-                    <Link
-                      href="/dashboard"
-                      className="font-medium text-sm text-black/70 hover:text-[#B8860B] transition-colors flex items-center gap-2"
-                    >
-                      <User className="w-4 h-4" />
-                      {session.user?.name || "Dashboard"}
-                    </Link>
-                    <button
-                      onClick={() => signOut()}
-                      className="font-medium text-sm text-red-600 hover:text-red-700 transition-colors flex items-center gap-2"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      Sign Out
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => signIn()}
-                      className="font-medium text-sm text-black/70 hover:text-black transition-colors"
-                    >
-                      Sign In
-                    </button>
-                    <button
-                      onClick={() => signIn()}
-                      className="bg-linear-to-r from-[#C0A062] to-[#DAA520] text-white font-medium text-sm px-4 py-2 rounded-lg hover:shadow-md transition-all"
-                    >
-                      Sign Up Free
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className="md:hidden">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-black/80 hover:text-[#B8860B] transition-colors"
-              >
-                {mobileMenuOpen ? (
-                  <X className="h-6 w-6" />
-                ) : (
-                  <Menu className="h-6 w-6" />
-                )}
-              </button>
-            </div>
-          </div>
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 flex justify-center px-3 sm:top-4">
+      <nav
+        className={`pointer-events-auto flex w-full max-w-[720px] items-center justify-between gap-2 rounded-full border py-1.5 pl-4 pr-1.5 backdrop-blur-xl transition-all duration-500 ${
+          scrolled ? "border-black/[0.06] bg-white/85 shadow-[0_8px_30px_-12px_rgba(60,40,10,0.25)]" : "border-black/[0.06] bg-white/70"
+        }`}
+      >
+        <Link href="/" className="flex items-center gap-2 text-[#16130f]">
+          <AnkhMark className="h-5 w-5 text-[#C0A062]" />
+          <span className="font-display text-lg font-semibold tracking-tight">Ankh</span>
+        </Link>
+        <div className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-full px-3 py-1.5 text-[13px] font-medium text-[#4a4338] transition-colors hover:bg-black/[0.04] hover:text-[#16130f]"
+            >
+              {link.label}
+            </a>
+          ))}
         </div>
-      </header>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white absolute inset-x-0 top-[72px] shadow-lg rounded-b-2xl">
-          <div className="px-4 py-6 space-y-4">
-            <nav>
-              <ul className="font-manrope space-y-4">
-                <li>
-                  <Link
-                    href="#features"
-                    className="block text-black/80 hover:text-[#B8860B] transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Features
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#testimonials"
-                    className="block text-black/80 hover:text-[#B8860B] transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Testimonials
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="https://github.com/YoussefEltalyawy/Ankh"
-                    className="block text-black/80 hover:text-[#B8860B] transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    GitHub
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-
-            <div className="flex flex-col space-y-3 pt-4 border-t border-gray-100">
-              {isLoading ? (
-                <div className="flex justify-center">
-                  <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
-                </div>
-              ) : session ? (
-                <>
-                  <Link
-                    href="/dashboard"
-                    className="font-medium text-center text-black/70 hover:text-[#B8860B] transition-colors flex items-center justify-center gap-2"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <User className="w-4 h-4" />
-                    {session.user?.name || "Dashboard"}
-                  </Link>
-                  <button
-                    onClick={() => signOut()}
-                    className="font-medium text-center text-red-600 hover:text-red-700 transition-colors flex items-center justify-center gap-2"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    Sign Out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    onClick={() => signIn()}
-                    className="font-medium text-center text-black/70 hover:text-black transition-colors"
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    onClick={() => signIn()}
-                    className="bg-linear-to-r from-[#C0A062] to-[#DAA520] text-center text-white font-medium px-4 py-2 rounded-lg hover:shadow-md transition-all"
-                  >
-                    Sign Up Free
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
+        <div className="flex items-center gap-1">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ankh on GitHub"
+            className="hidden h-9 w-9 items-center justify-center rounded-full text-[#4a4338] transition-colors hover:bg-black/[0.04] sm:flex"
+          >
+            <Github className="h-4 w-4" />
+          </a>
+          <CtaButton isAuthenticated={isAuthenticated} variant="dark" size="sm" label={isAuthenticated ? "Dashboard" : "Open Ankh"} />
         </div>
-      )}
-    </div>
+      </nav>
+    </header>
   );
-};
-
-export default Header;
+}

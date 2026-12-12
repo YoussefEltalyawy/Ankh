@@ -1,4 +1,4 @@
-import { cn } from "@heroui/theme";
+import { cn } from "@/lib/utils";
 import { X } from "lucide-react";
 import SpotifyPlaylistForm from "./SpotifyPlaylistForm";
 import { useState } from "react";

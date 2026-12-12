@@ -1,16 +1,17 @@
 "use server";
+import { getCurrentUser } from "../lib/auth-utils";
 import prisma from "../lib/db";
 
 async function deleteNote(noteId: string) {
+  const user = await getCurrentUser();
+
   try {
-    console.log("came here");
-    console.log(noteId);
     await prisma.note.delete({
-      where: { id: noteId },
+      where: { id: noteId, userId: user.id },
     });
   } catch (err) {
-    console.error("Error fetching notes:", err);
-    throw new Error("Failed to fetch notes");
+    console.error("Error deleting note:", err);
+    throw new Error("Failed to delete note");
   }
 }
 

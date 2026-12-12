@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Note, Task, User } from "@/app/types";
+import React, { useState } from "react";
+import { Note, Task, TaskPriority, User } from "@/app/types";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 
@@ -18,7 +18,6 @@ import addNewNote from "../actions/addNewNote";
 import deleteTask from "../actions/deleteTask";
 import deleteNote from "../actions/deleteNote";
 import reorderTasks from "../actions/reorderTasks";
-import { useTheme } from "next-themes";
 
 // Keyboard shortcuts
 import { useDashboardShortcuts } from "../hooks/useKeyboardShortcuts";
@@ -35,7 +34,6 @@ function DashboardClient({
   initialTasks,
   initialNotes,
 }: DashboardClientProps) {
-  const { theme } = useTheme();
 
   // State management
   const [tasks, setTasks] = useState<Task[]>(initialTasks);
@@ -54,22 +52,6 @@ function DashboardClient({
   });
   const [showMusicBar, setShowMusicBar] = useState<boolean>(false);
   const [showSettings, setShowSettings] = useState<boolean>(false);
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-
-  // Check for mobile screen size
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => {
-      window.removeEventListener("resize", checkMobile);
-    };
-  }, []);
-
   // Toggle card visibility with mobile handling
   const toggleCard = (
     currentState: CardState,
@@ -115,7 +97,7 @@ function DashboardClient({
   };
 
   // Task management
-  const handleAddTask = async (title: string, priority?: 'low' | 'medium' | 'high') => {
+  const handleAddTask = async (title: string, priority?: TaskPriority) => {
     const tempTask: Task = {
       id: `temp-${Date.now()}`,
       title,
@@ -201,7 +183,6 @@ function DashboardClient({
 
       <div
         className="flex flex-col w-full h-full bg-cover bg-transition overflow-hidden"
-        data-theme={theme}
       >
         {/* Header - Fixed at top */}
         <Header />
@@ -216,7 +197,6 @@ function DashboardClient({
               showTasksCard,
               showNotesCard
             }}
-            isMobile={isMobile}
             onAddTask={handleAddTask}
             onDeleteTask={handleDeleteTask}
             onAddNote={handleAddNote}

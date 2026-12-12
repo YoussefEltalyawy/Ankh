@@ -11,16 +11,11 @@ async function updateNote(noteId: string, newContent: string): Promise<Note> {
   }
 
   try {
-    const updatedNote = await prisma.note.update({
-      where: {
-        id: noteId,
-        userId: user.id, // Ensure the note belongs to the user
-      },
-      data: {
-        content: newContent,
-      },
+    return await prisma.note.update({
+      where: { id: noteId, userId: user.id },
+      data: { content: newContent },
+      select: { id: true, content: true },
     });
-    return updatedNote;
   } catch (err) {
     console.error("Error updating note:", err);
     throw new Error("Failed to update note");

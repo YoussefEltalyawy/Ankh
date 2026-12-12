@@ -1,20 +1,20 @@
-'use server'
+"use server";
+import { getCurrentUser } from "../lib/auth-utils";
 import prisma from "../lib/db";
 
-async function unCompleteTask(taskId : string) {
+async function unCompleteTask(taskId: string) {
+  const user = await getCurrentUser();
+
   try {
     await prisma.task.update({
-      where: { id: taskId },
+      where: { id: taskId, userId: user.id },
       data: { completed: false },
     });
-    console.log(prisma.task.findUnique({
-      where: { id: taskId },
-      select: { id: true },
-    }))
     return false;
   } catch (error) {
     console.error(error);
-    return false;
+    return true;
   }
 }
+
 export default unCompleteTask;

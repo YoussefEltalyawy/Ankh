@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useRef } from "react";
+import React, { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import TaskItem from "../TaskItem";
 import NewTask from "../NewTask";
@@ -39,9 +39,11 @@ function TasksCard({
   const [dragOverId, setDragOverId] = useState<string | null>(null);
 
   const tasksRef = useRef(tasks);
-  tasksRef.current = tasks;
   const onReorderTasksRef = useRef(onReorderTasks);
-  onReorderTasksRef.current = onReorderTasks;
+  useEffect(() => {
+    tasksRef.current = tasks;
+    onReorderTasksRef.current = onReorderTasks;
+  });
 
   const filteredTasks = useMemo(() => {
     return tasks.filter((task) => {

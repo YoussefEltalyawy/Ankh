@@ -173,7 +173,7 @@ function StopwatchCard({ visible, opacity, tasks }: StopwatchProps) {
             </DropdownMenu>
 
             {/* Time */}
-            <h1 className="font-brico text-[3.2rem] text-white font-bold tracking-tight leading-none">
+            <h1 className="font-display text-[3.2rem] text-white font-bold tracking-tight leading-none">
               {time}
             </h1>
           </div>
@@ -209,7 +209,7 @@ function StopwatchCard({ visible, opacity, tasks }: StopwatchProps) {
             </DropdownMenu>
 
             {/* Time */}
-            <h1 className="font-brico text-[3.2rem] text-white font-bold leading-none">
+            <h1 className="font-display text-[3.2rem] text-white font-bold leading-none">
               {pomodoroTime}
             </h1>
 

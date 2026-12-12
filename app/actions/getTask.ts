@@ -1,23 +1,14 @@
 import prisma from "../lib/db";
+import { toTask } from "../lib/task-mapper";
 import { Task } from "@/app/types";
 
 async function getTasks(userId: string): Promise<Task[]> {
   try {
     const tasks = await prisma.task.findMany({
-      where: {
-        userId: userId,
-      },
-      orderBy: { position: 'asc' },
+      where: { userId },
+      orderBy: { position: "asc" },
     });
-    const mapped: Task[] = tasks.map(t => ({
-      id: t.id,
-      title: t.title,
-      completed: t.completed,
-      priority: (t.priority ?? undefined) as 'low' | 'medium' | 'high' | undefined,
-      position: t.position,
-      createdAt: t.createdAt,
-    }));
-    return mapped;
+    return tasks.map(toTask);
   } catch (err) {
     console.error("Error fetching tasks:", err);
     throw new Error("Failed to fetch tasks");
