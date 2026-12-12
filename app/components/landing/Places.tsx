@@ -58,13 +58,13 @@ export default function Places() {
               >
                 {i === index && (
                   <motion.span layoutId="place-pill" className="absolute inset-0 rounded-full bg-white shadow-sm" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}>
-                    {auto && !reduce && (
+                    {auto && (
                       <motion.span
                         key={index}
                         className="absolute bottom-0 left-3 right-3 h-[2px] origin-left rounded-full"
                         style={{ backgroundColor: t.accent }}
                         initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
+                        animate={{ scaleX: reduce ? 0 : 1 }}
                         transition={{ duration: INTERVAL / 1000, ease: "linear" }}
                       />
                     )}

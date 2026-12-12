@@ -88,12 +88,12 @@ export default function HowItWorks() {
                       </motion.p>
                     )}
                   </AnimatePresence>
-                  {i === active && auto && !reduce && (
+                  {i === active && auto && (
                     <motion.span
                       key={active}
                       className="absolute bottom-0 left-5 right-5 h-[2px] origin-left rounded-full bg-[#C0A062]"
                       initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
+                      animate={{ scaleX: reduce ? 0 : 1 }}
                       transition={{ duration: INTERVAL / 1000, ease: "linear" }}
                     />
                   )}
