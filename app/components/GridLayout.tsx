@@ -22,7 +22,6 @@ export type GridLayoutProps = {
   tasks: Task[];
   notes: Note[];
   cardVisibility: CardVisibility;
-  isMobile: boolean;
   onAddTask: (title: string) => Promise<void>;
   onDeleteTask: (taskId: string) => Promise<void>;
   onAddNote: (content: string) => Promise<void>;
@@ -62,7 +61,6 @@ const GridLayout: React.FC<GridLayoutProps> = ({
   tasks,
   notes,
   cardVisibility,
-  isMobile,
   onAddTask,
   onDeleteTask,
   onAddNote,
@@ -156,7 +154,7 @@ const GridLayout: React.FC<GridLayoutProps> = ({
         } else {
           setLayouts(sanitizeLayouts(parsed, maxRows));
         }
-      } catch (e) {
+      } catch {
         localStorage.removeItem("dashboardLayouts");
         setLayouts(sanitizeLayouts(defaultLayout, maxRows));
       }

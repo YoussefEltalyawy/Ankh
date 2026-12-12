@@ -3,15 +3,13 @@ import { Note } from "@/app/types";
 
 async function getNotes(userId: string): Promise<Note[]> {
   try {
-    const note = await prisma.note.findMany({
-      where: {
-        userId: userId,
-      },
+    return await prisma.note.findMany({
+      where: { userId },
+      select: { id: true, content: true },
     });
-    return note;
   } catch (err) {
-    console.error("Error fetching tasks:", err);
-    throw new Error("Failed to fetch tasks");
+    console.error("Error fetching notes:", err);
+    throw new Error("Failed to fetch notes");
   }
 }
 

@@ -8,5 +8,5 @@ export async function getCurrentUser() {
     redirect("/auth/signin")
   }
 
-  return session.user
+  return { ...session.user, id: session.user.id }
 }

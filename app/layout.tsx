@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { HeroUIProvider } from "@heroui/system";
 import { ThemeProvider } from "next-themes";
 import { SessionProvider } from "next-auth/react";
 
@@ -20,7 +19,7 @@ export default function RootLayout({
       <body>
         <SessionProvider>
           <ThemeProvider defaultTheme="alexandriaArchive">
-            <HeroUIProvider>{children}</HeroUIProvider>
+            {children}
           </ThemeProvider>
         </SessionProvider>
       </body>

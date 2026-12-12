@@ -1,11 +1,11 @@
 import React, { useState } from "react";
-import { cn } from "@heroui/theme";
+import { cn } from "@/lib/utils";
 import { ArrowLeft, Palette, User, Timer, ChevronRight, X, BarChart3 } from "lucide-react";
 import ThemesSection from "./ThemesSection";
 import ProfileSection from "./ProfileSection";
 import PomodoroSettings from "./PomodoroSettings";
 import Stats from "./Stats";
-import { SessionUser, Task } from "../types";
+import { Task, User as SessionUser } from "../types";
 
 function Settings({ isOpen, user, tasks }: { isOpen: boolean; user: SessionUser; tasks?: Task[] }) {
   const [pomodoroSettings, setPomodoroSettings] = useState({

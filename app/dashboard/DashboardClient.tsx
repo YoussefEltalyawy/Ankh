@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Note, Task, User } from "@/app/types";
+import React, { useState } from "react";
+import { Note, Task, TaskPriority, User } from "@/app/types";
 import "react-grid-layout/css/styles.css";
 import "react-resizable/css/styles.css";
 
@@ -54,22 +54,6 @@ function DashboardClient({
   });
   const [showMusicBar, setShowMusicBar] = useState<boolean>(false);
   const [showSettings, setShowSettings] = useState<boolean>(false);
-  const [isMobile, setIsMobile] = useState<boolean>(false);
-
-  // Check for mobile screen size
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-
-    return () => {
-      window.removeEventListener("resize", checkMobile);
-    };
-  }, []);
-
   // Toggle card visibility with mobile handling
   const toggleCard = (
     currentState: CardState,
@@ -115,7 +99,7 @@ function DashboardClient({
   };
 
   // Task management
-  const handleAddTask = async (title: string, priority?: 'low' | 'medium' | 'high') => {
+  const handleAddTask = async (title: string, priority?: TaskPriority) => {
     const tempTask: Task = {
       id: `temp-${Date.now()}`,
       title,
@@ -216,7 +200,6 @@ function DashboardClient({
               showTasksCard,
               showNotesCard
             }}
-            isMobile={isMobile}
             onAddTask={handleAddTask}
             onDeleteTask={handleDeleteTask}
             onAddNote={handleAddNote}

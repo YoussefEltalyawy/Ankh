@@ -1,9 +1,9 @@
 "use client";
 import { signOut } from "next-auth/react";
-import { SessionUser } from "../types";
+import { User } from "../types";
 import { LogOut, Mail, UserIcon } from "lucide-react";
 
-function ProfileSection({ user }: { user: SessionUser }) {
+function ProfileSection({ user }: { user: User }) {
   return (
     <div className="space-y-4">
       <p className="text-white/30 text-xs">

@@ -10,18 +10,11 @@ async function addNewNote(content: string): Promise<Note> {
     throw new Error("Content is required");
   }
 
-  if (!user || !user.id) {
-    throw new Error("Unauthorized: user not found");
-  }
-
   try {
-    const note = await prisma.note.create({
-      data: {
-        content: content,
-        userId: user.id,
-      },
+    return await prisma.note.create({
+      data: { content, userId: user.id },
+      select: { id: true, content: true },
     });
-    return note;
   } catch (err) {
     console.error("Error creating note:", err);
     throw new Error("Failed to create note");
