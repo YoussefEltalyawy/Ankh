@@ -362,3 +362,9 @@ body {
   --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
+
+html:has(.landing-root),
+html:has(.landing-root) body {
+  height: auto;
+  overflow-x: clip;
+}

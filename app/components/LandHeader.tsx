@@ -1,186 +1,93 @@
-'use client'
-import Link from "next/link";
-import { signIn, signOut, useSession } from "next-auth/react";
-import { Menu, X, User, LogOut } from "lucide-react";
-import { useState } from "react";
+"use client";
 
-const Header = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { data: session, status } = useSession();
-  const isLoading = status === "loading";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import { Github } from "lucide-react";
+import { signIn, signOut } from "next-auth/react";
+import CtaButton from "./landing/CtaButton";
+import { GITHUB_URL } from "./landing/data";
+
+const NAV_LINKS = [
+  { href: "#features", label: "Features" },
+  { href: "#focus", label: "Focus mode" },
+  { href: "#themes", label: "Themes" },
+  { href: "#faq", label: "FAQ" },
+];
+
+interface HeaderProps {
+  isAuthenticated: boolean;
+}
+
+export default function LandHeader({ isAuthenticated }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <div className="relative z-50">
-      <header className="bg-transparent py-6 md:py-8">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="flex items-center justify-between">
-            {/* Logo */}
-            <div>
-              <Link href="/">
-                <h2 className="text-2xl md:text-[28px] font-manrope font-bold bg-linear-to-r from-[#C0A062] to-[#DAA520] text-transparent bg-clip-text">Ankh</h2>
-              </Link>
-            </div>
+    <motion.header
+      initial={{ opacity: 0, y: -16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
+    >
+      <nav
+        aria-label="Main"
+        className={`flex w-full max-w-5xl items-center justify-between gap-4 rounded-2xl border px-3 py-2 backdrop-blur-xl transition-all duration-500 sm:rounded-[22px] ${
+          scrolled
+            ? "border-white/10 bg-black/40 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.6)]"
+            : "border-white/[0.08] bg-white/[0.06]"
+        }`}
+      >
+        <Link
+          href="/"
+          className="pl-2 font-manrope text-xl font-bold tracking-tight text-[var(--accent)] transition-colors duration-700"
+        >
+          Ankh
+        </Link>
 
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              <nav>
-                <ul className="font-manrope flex items-center space-x-8">
-                  <li>
-                    <Link href="#features" className="text-black/80 hover:text-[#B8860B] transition-colors">
-                      Features
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="#testimonials" className="text-black/80 hover:text-[#B8860B] transition-colors">
-                      Testimonials
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="https://github.com/YoussefEltalyawy/Ankh" className="text-black/80 hover:text-[#B8860B] transition-colors">
-                      GitHub
-                    </Link>
-                  </li>
-                </ul>
-              </nav>
-
-              {/* Auth Buttons */}
-              <div className="flex items-center space-x-4">
-                {isLoading ? (
-                  <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
-                ) : session ? (
-                  <div className="flex items-center space-x-3">
-                    <Link
-                      href="/dashboard"
-                      className="font-medium text-sm text-black/70 hover:text-[#B8860B] transition-colors flex items-center gap-2"
-                    >
-                      <User className="w-4 h-4" />
-                      {session.user?.name || "Dashboard"}
-                    </Link>
-                    <button
-                      onClick={() => signOut()}
-                      className="font-medium text-sm text-red-600 hover:text-red-700 transition-colors flex items-center gap-2"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      Sign Out
-                    </button>
-                  </div>
-                ) : (
-                  <>
-                    <button
-                      onClick={() => signIn()}
-                      className="font-medium text-sm text-black/70 hover:text-black transition-colors"
-                    >
-                      Sign In
-                    </button>
-                    <button
-                      onClick={() => signIn()}
-                      className="bg-linear-to-r from-[#C0A062] to-[#DAA520] text-white font-medium text-sm px-4 py-2 rounded-lg hover:shadow-md transition-all"
-                    >
-                      Sign Up Free
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className="md:hidden">
-              <button
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="text-black/80 hover:text-[#B8860B] transition-colors"
+        <ul className="hidden items-center gap-1 md:flex">
+          {NAV_LINKS.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="rounded-xl px-3.5 py-2 text-sm text-white/70 transition-colors hover:bg-white/[0.08] hover:text-white"
               >
-                {mobileMenuOpen ? (
-                  <X className="h-6 w-6" />
-                ) : (
-                  <Menu className="h-6 w-6" />
-                )}
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white absolute inset-x-0 top-[72px] shadow-lg rounded-b-2xl">
-          <div className="px-4 py-6 space-y-4">
-            <nav>
-              <ul className="font-manrope space-y-4">
-                <li>
-                  <Link
-                    href="#features"
-                    className="block text-black/80 hover:text-[#B8860B] transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Features
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="#testimonials"
-                    className="block text-black/80 hover:text-[#B8860B] transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Testimonials
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href="https://github.com/YoussefEltalyawy/Ankh"
-                    className="block text-black/80 hover:text-[#B8860B] transition-colors"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    GitHub
-                  </Link>
-                </li>
-              </ul>
-            </nav>
-
-            <div className="flex flex-col space-y-3 pt-4 border-t border-gray-100">
-              {isLoading ? (
-                <div className="flex justify-center">
-                  <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin" />
-                </div>
-              ) : session ? (
-                <>
-                  <Link
-                    href="/dashboard"
-                    className="font-medium text-center text-black/70 hover:text-[#B8860B] transition-colors flex items-center justify-center gap-2"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    <User className="w-4 h-4" />
-                    {session.user?.name || "Dashboard"}
-                  </Link>
-                  <button
-                    onClick={() => signOut()}
-                    className="font-medium text-center text-red-600 hover:text-red-700 transition-colors flex items-center justify-center gap-2"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    Sign Out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    onClick={() => signIn()}
-                    className="font-medium text-center text-black/70 hover:text-black transition-colors"
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    onClick={() => signIn()}
-                    className="bg-linear-to-r from-[#C0A062] to-[#DAA520] text-center text-white font-medium px-4 py-2 rounded-lg hover:shadow-md transition-all"
-                  >
-                    Sign Up Free
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
+        <div className="flex items-center gap-1.5">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Ankh on GitHub"
+            className="hidden h-9 w-9 items-center justify-center rounded-xl text-white/70 transition-colors hover:bg-white/[0.08] hover:text-white sm:flex"
+          >
+            <Github className="h-[18px] w-[18px]" />
+          </a>
+          <button
+            type="button"
+            onClick={() => (isAuthenticated ? signOut() : signIn("google", { callbackUrl: "/dashboard" }))}
+            className="hidden rounded-xl px-3.5 py-2 text-sm text-white/70 transition-colors hover:bg-white/[0.08] hover:text-white sm:block"
+          >
+            {isAuthenticated ? "Sign out" : "Sign in"}
+          </button>
+          <CtaButton
+            isAuthenticated={isAuthenticated}
+            size="sm"
+            label={isAuthenticated ? "Dashboard" : "Get started"}
+          />
         </div>
-      )}
-    </div>
+      </nav>
+    </motion.header>
   );
-};
-
-export default Header;
+}

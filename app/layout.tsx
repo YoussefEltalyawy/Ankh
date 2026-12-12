@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="font-manrope">
+    <html lang="en" className="font-manrope" suppressHydrationWarning>
       <body>
         <SessionProvider>
           <ThemeProvider defaultTheme="alexandriaArchive">
