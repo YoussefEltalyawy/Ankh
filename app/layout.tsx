@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
+import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
 import { SessionProvider } from "next-auth/react";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+});
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Ankh",
@@ -15,7 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="font-manrope" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${manrope.variable} ${bricolage.variable} font-manrope`}
+      suppressHydrationWarning
+    >
       <body>
         <SessionProvider>
           <ThemeProvider defaultTheme="alexandriaArchive">
